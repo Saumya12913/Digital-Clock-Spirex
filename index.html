@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Digital Clock</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="stage">
+    <section class="clock" aria-label="Digital clock">
+      <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+        <circle class="ring-track" cx="100" cy="100" r="92"></circle>
+        <circle class="ring-progress" id="ring" cx="100" cy="100" r="92"></circle>
+      </svg>
+
+      <div class="face">
+        <div class="time" id="time" role="timer" aria-live="off">
+          <span id="hours">00</span><span class="colon">:</span><span id="minutes">00</span>
+        </div>
+        <div class="seconds-row">
+          <span id="seconds">00</span>
+          <span id="period" class="period"></span>
+        </div>
+        <p class="date" id="date"></p>
+        <p class="zone" id="zone"></p>
+      </div>
+    </section>
+
+    <div class="controls">
+      <button type="button" id="formatBtn" aria-pressed="false">Switch to 24-hour</button>
+      <button type="button" id="themeBtn" aria-pressed="false">Switch to light theme</button>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

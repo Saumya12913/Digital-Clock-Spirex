@@ -1,0 +1,168 @@
+/* ---------- Design tokens ---------- */
+:root {
+  --bg: #10222b;
+  --surface: #17323d;
+  --ink: #eaf3f1;
+  --muted: #8fb0b3;
+  --accent: #f2b84b;
+  --track: #24434f;
+  --btn-border: #35606d;
+}
+
+:root[data-theme="light"] {
+  --bg: #eef3ef;
+  --surface: #ffffff;
+  --ink: #12303a;
+  --muted: #587a80;
+  --accent: #c9780a;
+  --track: #d5e2dd;
+  --btn-border: #aac2bf;
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Bahnschrift", "DIN Alternate", "Segoe UI", system-ui, -apple-system, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.stage {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  padding: 1.5rem;
+}
+
+/* ---------- Clock ---------- */
+.clock {
+  position: relative;
+  width: min(86vw, 30rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.25);
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ring circle {
+  fill: none;
+  stroke-width: 4;
+}
+
+.ring-track { stroke: var(--track); }
+
+.ring-progress {
+  stroke: var(--accent);
+  stroke-linecap: round;
+  stroke-dasharray: 578.05;   /* 2 * PI * 92 */
+  stroke-dashoffset: 578.05;
+  transition: stroke-dashoffset 1s linear;
+}
+
+.ring-progress.no-anim { transition: none; }
+
+.face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 12%;
+}
+
+.time {
+  font-size: clamp(3.2rem, 17vw, 6.5rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.colon {
+  display: inline-block;
+  margin: 0 0.04em;
+  position: relative;
+  top: -0.05em;
+  animation: blink 1s steps(1, end) infinite;
+}
+
+@keyframes blink { 50% { opacity: 0.25; } }
+
+.seconds-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+  font-size: clamp(1.4rem, 6vw, 2.2rem);
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+
+.period {
+  font-size: 0.6em;
+  color: var(--muted);
+  min-width: 1.6em;
+}
+
+.date {
+  margin: 1rem 0 0;
+  font-size: clamp(0.9rem, 3.4vw, 1.15rem);
+  color: var(--ink);
+}
+
+.zone {
+  margin: 0.25rem 0 0;
+  font-size: clamp(0.75rem, 2.8vw, 0.9rem);
+  color: var(--muted);
+}
+
+/* ---------- Controls ---------- */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+button {
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--btn-border);
+  border-radius: 0.5rem;
+  padding: 0.6rem 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+button:hover { background: var(--surface); border-color: var(--accent); }
+
+button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Motion preferences ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .colon { animation: none; }
+  .ring-progress { transition: none; }
+  body { transition: none; }
+}
